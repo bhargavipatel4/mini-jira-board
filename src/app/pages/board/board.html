@@ -1,0 +1,74 @@
+<div class="board-wrapper">
+  <header class="board-header">
+    <div class="project-name">✨ Jira board ✨</div>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </header>
+
+  <div class="board-body">
+    <aside class="sidebar">
+      <div class="sidebar-title">Design team</div>
+      <ul>
+        <li class="active">Board</li>
+        <li>Roadmap</li>
+        <li>Project settings</li>
+      </ul>
+    </aside>
+
+    <main class="board">
+      <div class="columns">
+        <div class="column" *ngFor="let column of columns">
+          <div class="column-header">
+            <span class="column-title">{{ column.title }}</span>
+            <button class="add-btn" (click)="openAddTaskModal(column.id)">+</button>
+          </div>
+
+          <div
+            class="task-list"
+            cdkDropList
+            [cdkDropListData]="column.tasks"
+            (cdkDropListDropped)="drop($event)"
+          >
+            <div
+              class="task-card"
+              *ngFor="let task of column.tasks"
+              cdkDrag
+            >
+              <div class="task-id">{{ task.id }}</div>
+              <div class="task-title">{{ task.title }}</div>
+              <div class="task-desc">{{ task.description }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="showModal">
+    <div class="modal">
+      <h3>Add Task</h3>
+
+      <div class="modal-field">
+        <label>Task ID</label>
+        <input [(ngModel)]="newTask.id" />
+      </div>
+
+      <div class="modal-field">
+        <label>Task Title</label>
+        <input [(ngModel)]="newTask.title" />
+      </div>
+
+      <div class="modal-field">
+        <label>Description</label>
+        <textarea [(ngModel)]="newTask.description" rows="3"></textarea>
+      </div>
+
+      <p class="modal-error" *ngIf="formError">{{ formError }}</p>
+
+      <div class="modal-actions">
+        <button (click)="closeModal()">Cancel</button>
+        <button (click)="addTask()">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+

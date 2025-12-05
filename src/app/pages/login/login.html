@@ -1,0 +1,42 @@
+<div class="login-container">
+  <h2 class="page-title">✨ Jira board ✨</h2>
+  <div class="login-card">
+     
+    <h1>Log in</h1>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Email</label>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          required
+          placeholder="admin@test.com"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          placeholder="admin123"
+        />
+      </div>
+
+      <button type="submit" class="login-btn">Log in</button>
+
+      <p class="hint">Use Email: <b>admin@test.com</b>, Password: <b>admin123</b></p>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    </form>
+      <div class="signup-area">
+      
+      <button class="signup-btn" disabled>Sign up</button>
+    </div>
+  </div>
+</div>
+
